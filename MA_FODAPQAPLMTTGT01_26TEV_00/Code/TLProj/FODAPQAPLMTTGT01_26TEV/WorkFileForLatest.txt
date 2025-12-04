@@ -1,0 +1,4 @@
+【後処理用中間ファイル】
+Rev:00
+S!FODAPQAPLMTTGT01-26TEV!QAP AP開度制限目標値算出処理 for TRCモータEV!cal_apqaplmttgt!!MA!!急アクセル時加速抑制システムによるAP開度制限目標値を算出する!車輪速センサ異常時の暫定仕様の恒久対応、シンペ/S-Matic/減速パドル用ギア段方向の持ち替え処理追加!履歴続)DWG No.、タイトル変更、変数の参照F_SMatic_FOD、F_ONEPDLSTS、SHDECPDLSET、F_DECPDLSTS、ShSMTCRq_FODの追加、CALIBの定義XAPQAPRDECPDL0LMTT、APQAPRDECPDL0LMTT、XAPQAPRSNP0LMTT等の追加 (作成理由)急APとSMaticとシングルペダルの協調制御のため!2024/03/13!菅沼!!!1!FOD!!!!!T10MSJOB!MA-FODAPQAPLMTTGT01-24Z00-00!00!1!!!4.1p2
+S!FODAPQAPLMTTGT01-26TEV!QAP AP開度制限目標値算出処理 for TRCモータEV!cal_apqaplmttgt!!MA!!急アクセル時加速抑制システムによるAP開度制限目標値を算出する!車輪速センサ異常時の暫定仕様の恒久対応、シンペ/S-Matic/減速パドル用ギア段方向の持ち替え処理追加!履歴続)DWG No.、タイトル変更、変数の参照F_SMatic_FOD、F_ONEPDLSTS、SHDECPDLSET、F_DECPDLSTS、ShSMTCRq_FODの追加、CALIBの定義XAPQAPRDECPDL0LMTT、APQAPRDECPDL0LMTT、XAPQAPRSNP0LMTT等の追加 (作成理由)急APとSMaticとシングルペダルの協調制御のため!2024/03/13!菅沼!!!1!FOD!!!!!T10MSJOB!MA-FODAPQAPLMTTGT01-24Z00-00!00!1!!!4.1p2

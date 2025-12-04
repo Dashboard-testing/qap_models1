@@ -1,0 +1,186 @@
+DB!1!
+S!FODAPQAPLMTTGT01-26TEV!QAP AP開度制限目標値算出処理 for TRCモータEV!cal_apqaplmttgt!MA_FODAPQAPLMTTGT01_26TEV_00.slx!MA!!急アクセル時加速抑制システムによるAP開度制限目標値を算出する!車輪速センサ異常時の暫定仕様の恒久対応、シンペ/S-Matic/減速パドル用ギア段方向の持ち替え処理追加!履歴続)DWG No.、タイトル変更、変数の参照F_SMatic_FOD、F_ONEPDLSTS、SHDECPDLSET、F_DECPDLSTS、ShSMTCRq_FODの追加、CALIBの定義XAPQAPRDECPDL0LMTT、APQAPRDECPDL0LMTT、XAPQAPRSNP0LMTT等の追加 (作成理由)急APとSMaticとシングルペダルの協調制御のため!2024/03/13!菅沼!!!1!FOD!!!!!T10MSJOB!MA-FODAPQAPLMTTGT01-24Z00-00!
+FUNC!cal_apqaplmttgt!0!3!!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!
+R!APQAPLMTTGT!0!QAP用AP開度制限目標値!size=u15!0.005%!7FFF!0000!％!新規作成!7FFF!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!APQAPLMTTGT!0!QAP用AP開度制限目標値!size=u15!0.005%!7FFF!0000!％!新規作成!7FFF!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_ATPB_FOD!0!1でATポジション[B]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPD_FOD!0!1でATポジション[D]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPR_FOD!0!1でATポジション[R]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_DECPDLSTS!0!1で減速セレクタ有効状態!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_DIRINVQAP!0!1で車両逆走状態(QAP用)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ONEPDLSTS!0!1でシングルペダル有効状態!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPFAILVSA!0!1でQAP制御 VSA関連故障発生中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPTERRVSA!0!1でQAP制御 車速一時異常発生中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_SMatic_FOD!0!1でS-maticモード状態(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!SHDECPDLSET!0!減速セレクタ確定段数!size=u07!速!7F!00!速!新規作成!01!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!STAPQAP!0!急アクセル時加速抑制システムAP制限機能 制御状態!size=u08!HEX!FF!00!-!新規作成!00!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!STMDCTLMA!0!MODE DRIVE制御状態(MA)!-!HEX!7F!00!-!新規作成!00!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!ShSMTCRq_FOD!0!S-Matic段数要求最終値(FODラッチ)!size=u07!速!7F!00!速!新規作成!00!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!VWHLDAVEQAP!0!QAP用駆動輪車体速度[km/h]!size=u15!0.01km/h!7FFF!0000!km/h!新規作成!0000!-!-!-!0!0!1!0!MA!0!-!-!-!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!1!MA!
+C!YAPQAPLMTDECPDL0VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル0段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL0LMTM!0![DESK]QAP スマートパドル/固定パドル0段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL0VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL1VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル1段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL1LMTM!0![DESK]QAP スマートパドル/固定パドル1段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL1VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL2VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル2段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL2LMTM!0![DESK]QAP スマートパドル/固定パドル2段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL2VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL3VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル3段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL3LMTM!0![DESK]QAP スマートパドル/固定パドル3段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL3VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL4VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル4段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL4LMTM!0![DESK]QAP スマートパドル/固定パドル4段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL4VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL5VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル5段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL5LMTM!0![DESK]QAP スマートパドル/固定パドル5段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL5VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDL6VPM!0!QAP AP開度制限目標マップ スマートパドル/固定パドル6段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDDECPDL6LMTM!0![DESK]QAP スマートパドル/固定パドル6段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDL6VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL0LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル0段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL0LMTT!0![DESK]QAP スマートパドル/固定パドル0段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL0LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL1LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル1段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL1LMTT!0![DESK]QAP スマートパドル/固定パドル1段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL1LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL2LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル2段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL2LMTT!0![DESK]QAP スマートパドル/固定パドル2段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL2LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL3LMTT!0!QAP AP開度制限目標テーブルスマートパドル/固定パドル3段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL3LMTT!0![DESK]QAP スマートパドル/固定パドル3段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL3LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL4LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル4段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL4LMTT!0![DESK]QAP スマートパドル/固定パドル4段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL4LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL5LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル5段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL5LMTT!0![DESK]QAP スマートパドル/固定パドル5段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL5LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRDECPDL6LMTT!0!QAP AP開度制限目標テーブル スマートパドル/固定パドル6段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRDECPDL6LMTT!0![DESK]QAP スマートパドル/固定パドル6段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRDECPDL6LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTDECPDLVPM!0!QAP AP開度制限目標マップスマートパドル、固定パドル用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPBDECPDLLMTM!0![DESK]QAP スマートパドル、固定パドル時減速レンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTDECPDLVPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRLMTT!0!QAP AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRLMTT!0![DESK]QAP Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRLMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTM!0!QAP AP開度制限目標マップ VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPBLMTM!0![DESK]QAP 減速レンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTM!0!QAP AP開度制限目標マップ VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!0!MA!
+C!APQAPDLMTM!0![DESK]QAP Dレンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC1VPM!0!QAP AP開度制限目標マップ Smatic1段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC1LMTM!0![DESK]QAP S-Matic1段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC1VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC2VPM!0!QAP AP開度制限目標マップ Smatic2段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC2LMTM!0![DESK]QAP S-Matic2段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC2VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC3VPM!0!QAP AP開度制限目標マップ Smatic3段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC3LMTM!0![DESK]QAP S-Matic3段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC3VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC4VPM!0!QAP AP開度制限目標マップ Smatic4段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC4LMTM!0![DESK]QAP S-Matic4段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC4VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC5VPM!0!QAP AP開度制限目標マップ Smatic5段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC5LMTM!0![DESK]QAP S-Matic5段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC5VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC6VPM!0!QAP AP開度制限目標マップ Smatic6段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC6LMTM!0![DESK]QAP S-Matic6段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC6VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC7VPM!0!QAP AP開度制限目標マップ Smatic7段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC7LMTM!0![DESK]QAP S-Matic7段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC7VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTC8VPM!0!QAP AP開度制限目標マップ Smatic8段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSMTC8LMTM!0![DESK]QAP S-Matic8段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTC8VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC1LMTT!0!QAP AP開度制限目標テーブル S-Matic1段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC1LMTT!0![DESK]QAP S-Matic1段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC1LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC2LMTT!0!QAP AP開度制限目標テーブル S-Matic2段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC2LMTT!0![DESK]QAP S-Matic2段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC2LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC3LMTT!0!QAP AP開度制限目標テーブル S-Matic3段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC3LMTT!0![DESK]QAP S-Matic3段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC3LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC4LMTT!0!QAP AP開度制限目標テーブル S-Matic4段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC4LMTT!0![DESK]QAP S-Matic4段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC4LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC5LMTT!0!QAP AP開度制限目標テーブル S-Matic5段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC5LMTT!0![DESK]QAP S-Matic5段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC5LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC6LMTT!0!QAP AP開度制限目標テーブル S-Matic6段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC6LMTT!0![DESK]QAP S-Matic6段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC6LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC7LMTT!0!QAP AP開度制限目標テーブル S-Matic7段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC7LMTT!0![DESK]QAP S-Matic7段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC7LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSMTC8LMTT!0!QAP AP開度制限目標テーブル S-Matic8段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSMTC8LMTT!0![DESK]QAP S-Matic8段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSMTC8LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSMTCVPM!0!QAP AP開度制限目標マップ Smatic用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPBSMTCLMTM!0![DESK]QAP S-Matic時減速レンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSMTCVPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP0VPM!0!QAP AP開度制限目標マップ シングルペダル0段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP0LMTM!0![DESK]QAP シングルペダル0段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP0VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP1VPM!0!QAP AP開度制限目標マップ シングルペダル1段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP1LMTM!0![DESK]QAP シングルペダル1段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP1VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP2VPM!0!QAP AP開度制限目標マップ シングルペダル2段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP2LMTM!0![DESK]QAP シングルペダル2段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP2VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP3VPM!0!QAP AP開度制限目標マップ シングルペダル3段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP3LMTM!0![DESK]QAP シングルペダル3段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP3VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP4VPM!0!QAP AP開度制限目標マップ シングルペダル4段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP4LMTM!0![DESK]QAP シングルペダル4段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP4VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP5VPM!0!QAP AP開度制限目標マップ シングルペダル5段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP5LMTM!0![DESK]QAP シングルペダル5段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP5VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNP6VPM!0!QAP AP開度制限目標マップ シングルペダル6段用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPDSNP6LMTM!0![DESK]QAP シングルペダル6段時AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNP6VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP0LMTT!0!QAP AP開度制限目標テーブル シングルペダル0段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP0LMTT!0![DESK]QAP シングルペダル0段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP0LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP1LMTT!0!QAP AP開度制限目標テーブル シングルペダル1段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP1LMTT!0![DESK]QAP シングルペダル1段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP1LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP2LMTT!0!QAP AP開度制限目標テーブル シングルペダル2段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP2LMTT!0![DESK]QAP シングルペダル2段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP2LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP3LMTT!0!QAP AP開度制限目標テーブル シングルペダル3段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP3LMTT!0![DESK]QAP シングルペダル3段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP3LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP4LMTT!0!QAP AP開度制限目標テーブル シングルペダル4段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP4LMTT!0![DESK]QAP シングルペダル4段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP4LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP5LMTT!0!QAP AP開度制限目標テーブル シングルペダル5段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP5LMTT!0![DESK]QAP シングルペダル5段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP5LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPRSNP6LMTT!0!QAP AP開度制限目標テーブル シングルペダル6段用 VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPRSNP6LMTT!0![DESK]QAP シングルペダル6段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPRSNP6LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPLMTSNPVPM!0!QAP AP開度制限目標マップ シングルペダル用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPBSNPLMTM!0![DESK]QAP シングルペダル時減速レンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPLMTSNPVPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!VPVSAINHQAPLMT!0![TEST] 車速異常発生中QAP制限目標マップ検索用車速!id=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+R!VPQAPLMT_M_S!0!!w=1,size=FLT!value_S!FLT32MAX!FLT32MIN!-!新規作成!-!-!-!-!0!0!0!0!MA!0!-!-!-!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP0VPM!0!QAP AP開度制限目標マップ シングルペダル0段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP0LMTM!0![DESK]QAP 加速抑制時シングルペダル0段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP0VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP1VPM!0!QAP AP開度制限目標マップ シングルペダル1段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP1LMTM!0![DESK]QAP 加速抑制時シングルペダル1段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP1VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP2VPM!0!QAP AP開度制限目標マップ シングルペダル2段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP2LMTM!0![DESK]QAP 加速抑制時シングルペダル2段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP2VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP3VPM!0!QAP AP開度制限目標マップ シングルペダル3段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP3LMTM!0![DESK]QAP 加速抑制時シングルペダル3段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP3VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP4VPM!0!QAP AP開度制限目標マップ シングルペダル4段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP4LMTM!0![DESK]QAP 加速抑制時シングルペダル4段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP4VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP5VPM!0!QAP AP開度制限目標マップ シングルペダル5段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP5LMTM!0![DESK]QAP 加速抑制時シングルペダル5段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP5VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNP6VPM!0!QAP AP開度制限目標マップ シングルペダル6段加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREDSNP6LMTM!0![DESK]QAP 加速抑制時シングルペダル6段用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNP6VPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP0LMTT!0!QAP 加速抑制時シングルペダル0段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP0LMTT!0![DESK]QAP 加速抑制時シングルペダル0段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP0LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP1LMTT!0!QAP 加速抑制時シングルペダル1段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP1LMTT!0![DESK]QAP 加速抑制時シングルペダル1段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP1LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP2LMTT!0!QAP 加速抑制時シングルペダル2段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP2LMTT!0![DESK]QAP 加速抑制時シングルペダル2段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP2LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP3LMTT!0!QAP 加速抑制時シングルペダル3段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP3LMTT!0![DESK]QAP 加速抑制時シングルペダル3段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP3LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP4LMTT!0!QAP 加速抑制時シングルペダル4段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP4LMTT!0![DESK]QAP 加速抑制時シングルペダル4段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP4LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP5LMTT!0!QAP 加速抑制時シングルペダル5段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP5LMTT!0![DESK]QAP 加速抑制時シングルペダル5段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP5LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPPRERSNP6LMTT!0!QAP 加速抑制時シングルペダル6段用AP開度制限目標テーブル VP格子点!id=2,n=11,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPRERSNP6LMTT!0![DESK]QAP 加速抑制時シングルペダル6段時Rレンジ用AP開度制限目標テーブル!id=3,x=XAPQAPPRERSNP6LMTT,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!
+C!XAPQAPLMTM!0!QAP AP開度制限目標マップ IDS格子点!id=2,n=8,op=1,size=u07!HEX!7F!00!-!!新規作成!0!1!0!MA!
+C!YAPQAPPRELMTSNPVPM!0!QAP AP開度制限目標マップ シングルペダル加速抑制用 VP格子点!id=2,n=22,op=1,size=u15!0.01km/h!7FFF!0000!km/h!!新規作成!0!1!1!MA!
+C!APQAPPREBSNPLMTM!0![DESK]QAP 加速抑制時シングルペダル時減速レンジ用AP開度制限目標マップ!id=4,x=XAPQAPLMTM,y=YAPQAPPRELMTSNPVPM,op=1,size=u15!0.005%!7FFF!0000!％!!新規作成!0!1!1!MA!

@@ -1,0 +1,68 @@
+DB!1!
+S!FODSTAPQAP01-26A00!QAP 制御状態決定処理!det_stapqap!MA_FODSTAPQAP01_26A00_00.slx!MA!!急アクセル時加速抑制システムの制御状態を決定する!det_f_qapactfinを変更、det_f_reqlmtqapinhを削除、参照：F_QAPINHAPSを追加!(履歴続)det_f_qapactfinのf_qapactfinの判定にAPQAPLMTTGTを追加(作成理由)シングルペダルとQAPの協調動作の対応とAPS対応のため!2024/03/25!菅沼!!!1!FOD!!!!!T10MSJOB!MA-FODSTAPQAP01-25A00-20!
+FUNC!det_stapqap!0!3!!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!0!
+R!STAPQAP!0!急アクセル時加速抑制システムAP制限機能 制御状態!size=u08!HEX!FF!00!-!新規作成!00!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!STAPQAP!0!急アクセル時加速抑制システムAP制限機能 制御状態!size=u08!HEX!FF!00!-!新規作成!00!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!APQAPLMT!0!急アクセル時加速抑制システムAP開度制限値!size=u15!0.005%!7FFF!0000!％!新規作成!7FFF!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!APQAPLMTTGT!0!QAP用AP開度制限目標値!size=u15!0.005%!7FFF!0000!％!新規作成!7FFF!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!APSPDRBTEMP_FOD!0!アクセルペダルポジション割合（制御不感帯補正後）(FODラッチ)!size=u15!0.005%!7FFF!0000!％!新規作成!0000!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPB_FOD!0!1でATポジション[B]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPD_FOD!0!1でATポジション[D]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPN_FOD!0!1でATポジション[N]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPP_FOD!0!1でATポジション[P]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ATPR_FOD!0!1でATポジション[R]接点入力あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_BKSW_FOD!0!1でブレーキ踏み込み(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_FOUTENBL_FOD!0!1で駆制動力出力許可(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_IG1OFF_MA!0!1でIG1 OFF確定(KeyOFF確定)(MAラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_MTRQAPDISPSTT_FOD!0!1でMeter MIDに急AP抑制システム作動表示あり(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_OPSPMODE!0!1で特殊操作制御モード実施!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_PCURES_FOD!0!PCUからのRESモード情報(1でRESアクティブ)(FODラッチ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPFAIL!0!1で急アクセル時加速抑制システム故障状態!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPFAILDIR!0!1でQAP制御 走行判定関連故障発生中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPINHAPS!0!1でAPSによる加速抑制状態維持要求!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPSFTNG!0!1でシフト情報不定(ノーポジ)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_QAPTERR!0!1で急アクセル時加速抑制システム一時異常状態!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_STMOD_FOD!1!1で今回始動モード成立 (FODラッチ)!size=1!BIT!1!0!-!初期化条件INIを0、エンストを-に変更!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_VEHOTKQAP!0!1でQAP用旋回または追い越し判定有!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!SLGESTQAP!0!QAP用勾配推定値[m/s^2]!size=s15!5E-4a!7FFF!8000!m/s^2!新規作成!0000!-!-!-!0!1!1!0!MA!0!-!-!-!
+R!STFOBID_FOD!0!FOB IDデータ(FODラッチ)!size=u08!HEX!FF!00!-!新規作成!07!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!STQAPFOB_FOD!0!FOBIDごとの急アクセル時加速抑制システム設定情報(FODラッチ)!size=u08!HEX!FF!00!-!新規作成!00!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!VWHLAVEQAP!0!QAP用車体速度[km/h]!size=u15!0.01km/h!7FFF!0000!km/h!新規作成!0000!-!-!-!0!0!1!0!MA!0!-!-!-!
+R!F_ACTFOBQAP_M!0!1で急アクセル操作時加速抑制システム 対象FOBキーで車両システム起動!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!TMFOBOKDLYQAP!0![DESK]急AP用 起動後 FOB認証待ち時間[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+R!F_FOBOKDLYQAP_M!0!1で急AP FOB認証待ち完了!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_DISACTFOBQAP_M!0!1で急アクセル操作時加速抑制システム 対象FOBキー以外で車両システム起動!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!APAPOFFQAP!0![DESK]QAP終了 AP開度閾値[%]!id=1,size=u15!0.005%!7FFF!0000!％!-!新規作成!0!1!1!MA!
+R!F_DRIVERAPOFFQAP_M!0!1でドライバーAPOFF中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!TMFOBFAILDLYQAP!0![DESK]QAP用 FOB故障確定時間（PET車：完爆後、xEV車：IG-ON後）[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+R!F_FOBFAILQAP_M!0!1でFOBキー認証不可故障発生中 (急AP用)!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!SLGTHLMTQAPACT!1![DESK]QAP制限付き加速移行判断勾配閾値[m/s^2]!id=1,size=s15!5E-4a!7FFF!8000!m/s^2!-!SUB欄修正のため!1!1!1!MA!
+C!TMLMTQAPACTSLG!0![DESK]高勾配によるQAP制限付き加速移行判定タイマ[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+C!VPTHLMTQAPACT!1![DESK]QAP制限付き加速移行判断車速閾値[km/h]!id=1,size=u15!0.01km/h!7FFF!0000!km/h!-!SUB欄修正のため!0!1!1!MA!
+R!F_LMTQAPACT_M!0!1で加速抑制中におけるQAP制限付き加速移行判断!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_LMTQAPINH_M!0!1で制限付き加速抑制INH条件成立!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPACTFIN_M!0!1で急アクセル時加速抑制システム AP制限作動完了!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPACTIVATE_M!0!1で急アクセル操作時加速抑制システム アクティベート設定済み!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!SLGTHQAPINHH!0![DESK]QAP開始禁止勾配閾値(ヒス付き)[m/s^2]!id=1,l=SLGTHQAPINHL,size=s15!5E-4a!7FFF!#SLGTHQAPINHL!m/s^2!-!新規作成!1!1!1!MA!
+C!SLGTHQAPINHL!0![DESK]QAP開始禁止勾配閾値(ヒス付き)[m/s^2]!id=1,h=SLGTHQAPINHH,size=s15!5E-4a!#SLGTHQAPINHH!8000!m/s^2!-!新規作成!1!1!1!MA!
+C!TMAPQAPINHBRK!0![DESK]QAP開始禁止判断タイマ(BRK操作時)[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+C!TMAPQAPINHOTK!0![DESK]QAP開始禁止判断タイマ(ウィンカー操作時)[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+C!VPTHQAPINHH!0![DESK]QAP開始禁止車速閾値(ヒス付き)[km/h]!id=1,l=VPTHQAPINHL,size=u15!0.01km/h!7FFF!#VPTHQAPINHL!km/h!-!新規作成!0!1!1!MA!
+C!VPTHQAPINHL!0![DESK]QAP開始禁止車速閾値(ヒス付き)[km/h]!id=1,h=VPTHQAPINHH,size=u15!0.01km/h!#VPTHQAPINHH!0000!km/h!-!新規作成!0!1!1!MA!
+R!F_QAPINHBRK_M!0!1で急アクセル時加速抑制システムINH条件(ブレーキ操作)成立中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPINHSLG_M!0!1で急アクセル時加速抑制システムINH条件(勾配)成立中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPINHSPD_M!0!1で急アクセル時加速抑制システムINH条件(速度)成立中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPINHTOTK_M!0!1で急アクセル時加速抑制システムINH条件(ウィンカー)成立中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPINH_M!0!1で急アクセル時加速抑制システムINH条件成立中!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!APQAPAPTH!0![DESK]QAP作動 AP開度閾値[%]!id=1,size=u15!0.005%!7FFF!0000!％!-!新規作成!0!1!1!MA!
+R!F_QAPJDG_M!0!1で急アクセル操作判定!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!DAPTHQAP!0![DESK]QAP作動 AP開度速度閾値[%/sec]!id=1,size=s15!0.05!7FFF!8000!-!-!新規作成!1!1!1!MA!
+C!TMDAPQAP!0![DESK]QAP用AP開度変化量演算間隔!id=1,size=u16!10MS!FFFF!0000!sec!!新規作成!0!1!1!MA!
+R!DAPSPDRBTEMPQAP_M!0!QAP用アクセル操作量微分値!size=s15!0.05!7FFF!8000!-!新規作成!0000!-!-!-!0!1!1!1!MA!0!-!-!-!
+C!TMAPQAPKEEPPRESS!0![DESK]QAP 踏み続け判定タイマ[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+R!F_QAPKEEPPRESS_M!0!1で急アクセル時加速抑制システム作動後 一定時間以上AP踏み込み継続!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPLMTACTFIN_M!0!1で急アクセル時加速抑制システム 制限付き加速抑制作動完了!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_QAPMETMIDACKLASTACT_M!0!1でMeter MID表示による踏み直し時の制限付き加速移行許可フラグ!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+C!TMAPQAPREPRESS!0![DESK]QAP 再踏み込み判定タイマ[sec]!id=1,size=u15!10MS!7FFF!0000!sec!-!新規作成!0!1!1!MA!
+R!F_QAPNOREPRESS_M!0!1で急アクセル時加速抑制システム解除後 一定時間以上急踏み込みなし!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!
+R!F_VEHREADYQAP_M!0!1でQAP用 車両システム起動完了!size=1!BIT!1!0!-!新規作成!0!-!-!-!0!0!1!1!MA!0!-!-!-!

@@ -1,0 +1,70 @@
+<!-- DTD description for the Restriction Settings.                      -->
+<!--                                                                      -->
+<!--                                                                      -->
+<!-- (c) 200) BTC Embedded System, Germany.                               -->
+
+
+<!-- RestrictionSettings: Root node for the restriciton Settings.     -->
+<!--                                                                      -->
+<!--   Subnodes:                                                          -->
+<!--      Subsystem*  list of all subsystems.                             -->
+<!--                                                                      -->
+<!--   Attributes:                                                        -->
+<!ELEMENT RestrictionSettings (Subsystem*)>
+<!ATTLIST RestrictionSettings   version      CDATA #IMPLIED>
+
+<!--  Subsystem: Definition of a subsystem.                               -->
+<!--   Subnodes:                                                          -->
+<!--      Input*  list of all inputs.                                     -->
+<!--                                                                      -->
+<!--      relPath       Path to subsystem starting from the toplevel sub. -->
+<!--                   (Exclusive the name of the toplevel subsystem      -->
+<!--                    itself. If the VectorGroup belongs to the         -->
+<!--                    toplevel, this attribute is the empty string.)    -->
+<!--                                                                      -->
+<!ELEMENT Subsystem (Input*)>
+<!ATTLIST Subsystem relPath            CDATA #REQUIRED>
+
+
+<!-- Input: Definition of an input of the system.                         -->
+<!--                                                                      -->
+<!--   Subnodes:                                                          -->
+<!--      Restriction The restriction definition.                         -->
+<!--                                                                      -->
+<!--   Attributes:                                                        -->
+<!--      uniqueName  unique interface name (see function                 -->
+<!--                  atgcv_output_identifier_get)                        -->
+<!--                                                                      -->
+<!ELEMENT Input (Restriction,Info?)>
+<!ATTLIST Input uniqueName            CDATA #REQUIRED>
+
+
+<!-- Restriction: Definition of the restriction.                          -->
+<!--                                                                      -->
+<!--   Attributes:                                                        -->
+<!--      lowerBound       the lower bound value.                         -->
+<!--      upperBound       the upper bound value.                         -->
+<!--                                                                      -->
+<!ELEMENT Restriction EMPTY>
+<!ATTLIST Restriction 
+               lowerBound           CDATA     #IMPLIED 
+			   upperBound           CDATA     #IMPLIED>
+			  
+		
+<!-- Info: Additional info for an interface object.                       -->
+<!--                                                                      -->
+<!--   Attributes:                                                        -->
+<!--      kind       	 Ouput can be a port or a calibration object.     -->
+<!--      dataType       type of the interface object.                    -->
+<!--      minimum        minimum value of the upperBound and lowerBound   -->
+<!--      maximum        maximum value of the upperBound and lowerBound   -->
+<!--                                                                      -->
+<!--  Remarks:                                                            -->
+<!--  The attribute values are ignored during import in EmbeddedTester.   -->
+<!--                                                                      -->
+<!ELEMENT Info EMPTY>
+<!ATTLIST Info
+			   kind          (PORT|CALIBRATION ) #REQUIRED
+			   dataType        CDATA #REQUIRED
+			   minimum         CDATA #REQUIRED
+               maximum         CDATA #REQUIRED>
